@@ -1,6 +1,5 @@
 import { createSSRApp } from 'vue'
 import pinia from './stores/index.ts'
-import './utils/http'
 
 import App from './App.vue'
 export function createApp() {
