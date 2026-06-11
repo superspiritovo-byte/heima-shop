@@ -71,6 +71,10 @@ export const http = <T>(options: UniApp.RequestOptions) => {
         // 状态码 2xx， axios 就是这样设计的
         if (res.statusCode >= 200 && res.statusCode < 300) {
           // 2.1 提取核心数据 res.data
+          uni.showToast({
+            icon: 'success',
+            title: '请求成功',
+          })
           resolve(res.data as Data<T>)
         } else if (res.statusCode === 401) {
           // 401错误  -> 清理用户信息，跳转到登录页
