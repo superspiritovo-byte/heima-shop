@@ -19,5 +19,5 @@ defineProps<{ list: CategoryItem[] }>()
 </template>
 
 <style lang="scss">
-@import '../style/category.scss';
+@import '../styles/category.scss';
 </style>
