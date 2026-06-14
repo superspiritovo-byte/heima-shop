@@ -6,7 +6,7 @@ import { onMounted, ref } from 'vue'
 
 // 分页参数
 const pageParams: Required<PageParams> = {
-  page: 30,
+  page: 1,
   pageSize: 10,
 }
 //结束标记
@@ -32,13 +32,16 @@ const getHomeGoodsGuessLikeData = async () => {
     finish.value = true
   }
 }
-
-//组件挂载完毕
+// 重置数据
+const resetData = () => {
+  ;(pageParams.page = 1), (guessList.value = []), (finish.value = false)
+}
+// 组件挂载完毕
 onMounted(() => {
   getHomeGoodsGuessLikeData()
 })
 // 暴露方法
-defineExpose({ getMore: getHomeGoodsGuessLikeData })
+defineExpose({ getMore: getHomeGoodsGuessLikeData, resetData })
 </script>
 
 <template>
