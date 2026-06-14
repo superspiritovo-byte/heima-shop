@@ -1,6 +1,8 @@
 import type { BannerItem } from '@/types/home'
 import type { CategoryItem } from '@/types/home'
 import type { HotItem } from '@/types/home'
+import type { PageParams, PageResult } from '@/types/global'
+import type { GoodsItem } from '@/types/home'
 import { http } from '@/utils/http'
 /**
  * 首页-广告区域-小程序
@@ -33,5 +35,16 @@ export const getHomeHotAPI = () => {
   return http<HotItem[]>({
     method: 'GET',
     url: '/home/hot/mutli',
+  })
+}
+
+/**
+ * 猜你喜欢-小程序
+ */
+export const getHomeGoodsGuessLikeAPI = (data?: PageParams) => {
+  return http<PageResult<GoodsItem>>({
+    method: 'GET',
+    url: '/home/goods/guessLike',
+    data,
   })
 }

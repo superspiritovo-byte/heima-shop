@@ -1,5 +1,44 @@
 <script setup lang="ts">
-//
+import { getHomeGoodsGuessLikeAPI } from '@/services/home'
+import type { GoodsItem } from '@/types/home'
+import type { PageParams } from '@/types/global'
+import { onMounted, ref } from 'vue'
+
+// 分页参数
+const pageParams: Required<PageParams> = {
+  page: 30,
+  pageSize: 10,
+}
+//结束标记
+const finish = ref(false)
+//猜你喜欢的列表
+const guessList = ref<GoodsItem[]>([])
+//获取猜你喜欢的数据
+const getHomeGoodsGuessLikeData = async () => {
+  if (finish.value === true) {
+    return uni.showToast({
+      title: '没有更多数据了',
+      icon: 'none',
+    })
+  }
+  const res = await getHomeGoodsGuessLikeAPI(pageParams)
+  // guessList.value = res.result.items
+  // 数组追加
+  guessList.value.push(...res.result.items)
+  if (pageParams.page < res.result.pages) {
+    // 页码追加
+    pageParams.page++
+  } else {
+    finish.value = true
+  }
+}
+
+//组件挂载完毕
+onMounted(() => {
+  getHomeGoodsGuessLikeData()
+})
+// 暴露方法
+defineExpose({ getMore: getHomeGoodsGuessLikeData })
 </script>
 
 <template>
@@ -10,23 +49,18 @@
   <view class="guess">
     <navigator
       class="guess-item"
-      v-for="item in 10"
-      :key="item"
+      v-for="item in guessList"
+      :key="item.id"
       :url="`/pages/goods/goods?id=${item}`"
     >
-      <image
-        class="image"
-        mode="aspectFill"
-        src="https://pcapi-xiaotuxian-front-devtest.itheima.net/miniapp/uploads/goods/2023/04/19/100010022628.png"
-      >
-      </image>
-      <view class="name">德国THORE男表 超薄手表男士休闲简约夜光石英防水直径40毫米</view>
+      <image class="image" mode="aspectFill" :src="item.picture"> </image>
+      <view class="name">{{ item.name }}</view>
       <view class="price">
         <text class="small">¥</text>
-        <text>899.00</text>
+        <text>{{ item.price }}</text>
       </view>
     </navigator>
-    <view class="loading-text"> 正在加载... </view>
+    <view class="loading-text"> {{ finish ? '已经到底啦' : '正在加载中...' }} </view>
   </view>
 </template>
 
@@ -109,6 +143,7 @@
 
 // 加载提示文字
 .loading-text {
+  width: 100%;
   text-align: center;
   font-size: 28rpx;
   color: #666;
