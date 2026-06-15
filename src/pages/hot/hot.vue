@@ -1,6 +1,8 @@
 <script lang="ts" setup>
 import { getHotRecommendAPI } from '@/services/hot'
+import type { SubTypeItem } from '@/types/hot'
 import { onLoad } from '@dcloudio/uni-app'
+import { ref } from 'vue'
 
 // 热门推荐页 标题和url
 const urlMap = [
@@ -13,10 +15,18 @@ const query = defineProps<{ type: string }>()
 const currUrlMap = urlMap.find((u) => u.type === query.type)
 // 动态设置标题
 uni.setNavigationBarTitle({ title: currUrlMap!.title })
+//  推荐封面图
+const bannerPicture = ref('')
+// 推荐选项
+const subTypes = ref<SubTypeItem[]>([])
+// 高亮下标
+const activeIndex = ref(0)
 // 获取热门推荐数据
 const getHotRecommendData = async () => {
   const res = await getHotRecommendAPI(currUrlMap!.url)
-  console.log(res)
+  // console.log(res)
+  bannerPicture.value = res.result.bannerPicture
+  subTypes.value = res.result.subTypes
 }
 onLoad(() => {
   getHotRecommendData()
