@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { getHomeGoodsGuessLikeAPI } from '@/services/home'
-import type { GoodsItem } from '@/types/home'
+import type { GuessItem } from '@/types/home'
 import type { PageParams } from '@/types/global'
 import { onMounted, ref } from 'vue'
 
@@ -12,7 +12,7 @@ const pageParams: Required<PageParams> = {
 //结束标记
 const finish = ref(false)
 //猜你喜欢的列表
-const guessList = ref<GoodsItem[]>([])
+const guessList = ref<GuessItem[]>([])
 //获取猜你喜欢的数据
 const getHomeGoodsGuessLikeData = async () => {
   if (finish.value === true) {
