@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { postLoginWxMinAPI, postLoginWxMinSimpleAPI } from '@/services/login'
 import { useMemberStore } from '@/stores'
+import type { LoginResult } from '@/types/member'
 // import type { LoginResult } from '@/types/member'
 import { onLoad } from '@dcloudio/uni-app'
 import { ref } from 'vue'
@@ -18,30 +19,28 @@ const onGetphonenumber: UniHelper.ButtonOnGetphonenumber = async (e) => {
   const iv = e.detail!.iv!
   // 小程序登录
   const res = await postLoginWxMinAPI({ code, encryptedData, iv })
-  // 成功提示
-  uni.showToast({ title: '登录成功', icon: 'success' })
+  loginSuccess(res.result)
 }
 // #endif
 
 // 模拟手机号码快捷登录（开发练习）
 const onGetphonenumberSimple = async () => {
   const res = await postLoginWxMinSimpleAPI('13414847139')
-  uni.showToast({ title: '登录成功', icon: 'success' })
+  loginSuccess(res.result)
 }
 
-// const loginSuccess = (profile: LoginResult) => {
-//   // 保存会员信息
-//   const memberStore = useMemberStore()
-//   memberStore.setProfile(profile)
-//   // 成功提示
-//   uni.showToast({ icon: 'success', title: '登录成功' })
-//   setTimeout(() => {
-//     // 页面跳转
-//     // uni.switchTab({ url: '/pages/my/my' })
-//     uni.navigateBack()
-//   }, 500)
-// }
+const loginSuccess = (profile: LoginResult) => {
+  // 保存会员信息
+  const memberStore = useMemberStore()
+  memberStore.setProfile(profile)
 
+  // 成功提示
+  uni.showToast({ title: '登录成功', icon: 'success' })
+  setTimeout(() => {
+    // 页面跳转
+    uni.switchTab({ url: '/pages/my/my' })
+  }, 500)
+}
 // #ifdef H5
 // 传统表单登录，测试账号：13123456789 密码：123456，测试账号仅开发学习使用。
 const form = ref({
