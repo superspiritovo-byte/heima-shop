@@ -10,8 +10,8 @@ import type { CategoryItem } from '@/types/home'
 import type { HotItem } from '@/types/home'
 import CategoryPanel from './components/CategoryPanel.vue'
 import HotPanel from './components/HotPanel.vue'
-import type { XtxGuessInstance } from '@/types/component.js'
 import PageSkeleton from './components/PageSkeleton.vue'
+import { useGuessList } from '@/composables/useGuessList.ts'
 
 //获取轮播图数据
 const bannerList = ref<BannerItem[]>([])
@@ -40,13 +40,9 @@ onLoad(async () => {
   isLoading.value = false
 })
 
-// 获取猜你喜欢的组件实例
-const guessRef = ref<XtxGuessInstance>()
-// 滚动触底
-const onScrolltolower = () => {
-  // console.log('滚动触底了')
-  guessRef.value?.getMore()
-}
+// 猜你喜欢组合式函数调用
+const { guessRef, onScrolltolower } = useGuessList()
+
 // 自定义下拉刷新被触发
 const isTriggered = ref(false)
 const onRefresherrefresh = async () => {
