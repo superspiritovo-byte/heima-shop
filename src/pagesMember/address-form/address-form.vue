@@ -48,7 +48,6 @@ const onRegionChange: UniHelper.RegionPickerOnChange = (ev) => {
   form.value.fullLocation = ev.detail.value.join(' ')
   // 省市区(后端参数)
   const [provinceCode, cityCode, countyCode] = ev.detail.code!
-  // form.value.provinceCode = provinceCode
   Object.assign(form.value, { provinceCode, cityCode, countyCode })
 }
 
@@ -81,26 +80,14 @@ const formRef = ref<UniHelper.UniFormsInstance>()
 
 // 提交表单
 const onSubmit = async () => {
-  try {
-    // 表单校验
-    await formRef.value?.validate?.()
-    // 校验通过后再发送请求
-    if (query.id) {
-      // 修改地址请求
-      await putMemberAddressByIdAPI(query.id, form.value)
-    } else {
-      // 新建地址请求
-      await postMemberAddressAPI(form.value)
-    }
-    // 成功提示
-    uni.showToast({ icon: 'success', title: query.id ? '修改成功' : '添加成功' })
-    // 返回上一页
-    setTimeout(() => {
-      uni.navigateBack()
-    }, 400)
-  } catch (error) {
-    uni.showToast({ icon: 'error', title: '请填写完整信息' })
-  }
+  // 新建地址请求
+  await postMemberAddressAPI(form.value)
+  // 成功提示
+  uni.showToast({ icon: 'success', title: '添加成功' })
+  // 返回上一页
+  setTimeout(() => {
+    uni.navigateBack()
+  }, 400)
 }
 
 // #ifdef H5 || APP-PLUS
