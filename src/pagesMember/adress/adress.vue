@@ -12,7 +12,7 @@ const getMemberAddressData = async () => {
   addressList.value = res.result
 }
 
-// 初始化调用(页面显示)
+// 初始化调用(页面显示，地址列表通过onShow初始化调用，新建地址成功后，需要显示最新收货地址列表)
 onShow(() => {
   getMemberAddressData()
 })
