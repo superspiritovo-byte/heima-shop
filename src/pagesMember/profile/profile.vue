@@ -63,6 +63,15 @@ const onBirthdayChange: UniHelper.DatePickerOnChange = (e) => {
   profile.value.birthday = e.detail.value
 }
 
+// 修改城市
+let fullLocationCode: [string, string, string] = ['', '', '']
+const onFullLocationChange: UniHelper.RegionPickerOnChange = (e) => {
+  // 前端界面更新
+  profile.value.fullLocation = e.detail.value.join(' ')
+  // 后端数据更新
+  fullLocationCode = e.detail.code!
+}
+
 // 点击保存提交表单
 const onSubmit = async () => {
   const { nickname, gender, birthday } = profile.value
@@ -70,6 +79,9 @@ const onSubmit = async () => {
     nickname,
     gender,
     birthday,
+    provinceCode: fullLocationCode[0],
+    cityCode: fullLocationCode[1],
+    countyCode: fullLocationCode[2],
   })
   // 更新Store昵称
   memberStore.profile!.nickname = res.result.nickname
@@ -137,7 +149,12 @@ const onSubmit = async () => {
         <!-- #ifdef MP-WEIXIN -->
         <view class="form-item">
           <text class="label">城市</text>
-          <picker mode="region" class="picker" :value="profile?.fullLocation?.split(' ')">
+          <picker
+            @change="onFullLocationChange"
+            mode="region"
+            class="picker"
+            :value="profile?.fullLocation?.split(' ')"
+          >
             <view v-if="profile?.fullLocation">{{ profile.fullLocation }}</view>
             <view class="placeholder" v-else>请选择城市</view>
           </picker>
