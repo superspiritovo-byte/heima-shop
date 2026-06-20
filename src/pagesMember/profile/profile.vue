@@ -19,6 +19,7 @@ onLoad(() => {
   getMemberProfileData()
 })
 
+const memberStore = useMemberStore()
 //修改头像
 const onAvatarChange = () => {
   // 调用拍照/选择图片
@@ -40,6 +41,8 @@ const onAvatarChange = () => {
             const avatar = JSON.parse(res.data).result.avatar
             // 更新头像
             profile.value!.avatar = avatar
+            // 更新Store头像
+            memberStore.profile!.avatar = avatar
             uni.showToast({ icon: 'success', title: '头像更新成功' })
           } else {
             uni.showToast({ icon: 'error', title: '出现错误' })
@@ -55,7 +58,12 @@ const onSubmit = async () => {
   const res = await putMemberProfileAPI({
     nickname: profile.value?.nickname,
   })
+  // 更新Store昵称
+  memberStore.profile!.nickname = res.result.nickname
   uni.showToast({ icon: 'success', title: '保存成功' })
+  setTimeout(() => {
+    uni.navigateBack()
+  }, 500)
 }
 </script>
 
