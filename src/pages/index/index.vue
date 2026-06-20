@@ -31,6 +31,7 @@ const getHomeHotData = async () => {
   const res = await getHomeHotAPI()
   hotList.value = res.result
 }
+
 //页面加载中，骨架屏显示
 const isLoading = ref(true)
 //页面加载

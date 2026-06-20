@@ -15,6 +15,7 @@ const getMemberProfileData = async () => {
   profile.value = res.result
 }
 
+// 初始化调用(页面显示)
 onLoad(() => {
   getMemberProfileData()
 })
