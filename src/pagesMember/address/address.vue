@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { getMemberAddressAPI } from '@/services/address'
+import { deleteMemberAddressByIdAPI, getMemberAddressAPI } from '@/services/address'
 // import { useAddressStore } from '@/stores/modules/address'
 import type { AddressItem } from '@/types/address'
 import { onShow } from '@dcloudio/uni-app'
@@ -21,12 +21,12 @@ onShow(() => {
 const onDeleteAddress = (id: string) => {
   // 二次确认
   uni.showModal({
-    content: '删除地址?',
+    content: '是否删除收货地址?',
     confirmColor: '#27BA9B',
     success: async (res) => {
       if (res.confirm) {
         // 根据id删除收货地址
-        // await deleteMemberAddressByIdAPI(id)
+        await deleteMemberAddressByIdAPI(id)
         // 重新获取收货地址列表
         getMemberAddressData()
       }
