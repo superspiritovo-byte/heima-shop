@@ -63,11 +63,11 @@ const rules: UniHelper.UniFormsRules = {
   },
   contact: {
     rules: [
-      { required: true, errorMessage: '请输入联系方式' },
-      { pattern: /^1[3-9]\d{9}$/, errorMessage: '手机号格式不正确' },
+      { required: true, errorMessage: '请输入手机号码' },
+      { pattern: /^1[3-9]\d{9}$/, errorMessage: '手机号码格式不正确' },
     ],
   },
-  countyCode: {
+  fullLocation: {
     rules: [{ required: true, errorMessage: '请选择所在地区' }],
   },
   address: {
@@ -80,19 +80,27 @@ const formRef = ref<UniHelper.UniFormsInstance>()
 
 // 提交表单
 const onSubmit = async () => {
-  if (query.id) {
-    // 修改地址请求
-    await putMemberAddressByIdAPI(query.id, form.value)
-  } else {
-    // 新建地址请求
-    await postMemberAddressAPI(form.value)
+  try {
+    // 表单校验
+    await formRef.value?.validate!()
+    // 校验通过后再发送请求
+    if (query.id) {
+      // 修改地址请求
+      await putMemberAddressByIdAPI(query.id, form.value)
+    } else {
+      // 新建地址请求
+      await postMemberAddressAPI(form.value)
+    }
+    // 成功提示
+    uni.showToast({ icon: 'success', title: query.id ? '修改成功' : '添加成功' })
+    // 返回上一页
+    setTimeout(() => {
+      uni.navigateBack()
+    }, 400)
+  } catch (error) {
+    // 校验失败，提示用户
+    uni.showToast({ icon: 'error', title: '请填写完整信息' })
   }
-  // 成功提示
-  uni.showToast({ icon: 'success', title: query.id ? '修改成功' : '添加成功' })
-  // 返回上一页
-  setTimeout(() => {
-    uni.navigateBack()
-  }, 400)
 }
 
 // #ifdef H5 || APP-PLUS
@@ -117,6 +125,7 @@ const onCityChange: UniHelper.UniDataPickerOnChange = (ev) => {
         <text class="label">收货人</text>
         <input class="input" placeholder="请填写收货人姓名" v-model="form.receiver" />
       </uni-forms-item>
+
       <uni-forms-item name="contact" class="form-item">
         <text class="label">手机号码</text>
         <input
@@ -126,7 +135,8 @@ const onCityChange: UniHelper.UniDataPickerOnChange = (ev) => {
           v-model="form.contact"
         />
       </uni-forms-item>
-      <uni-forms-item name="countyCode" class="form-item">
+
+      <uni-forms-item name="fullLocation" class="form-item">
         <text class="label">所在地区</text>
         <!-- #ifdef MP-WEIXIN -->
         <picker
@@ -139,27 +149,13 @@ const onCityChange: UniHelper.UniDataPickerOnChange = (ev) => {
           <view v-else class="placeholder">请选择省/市/区(县)</view>
         </picker>
         <!-- #endif -->
-
-        <!-- #ifdef H5 || APP-PLUS -->
-        <uni-data-picker
-          placeholder="请选择地址"
-          popup-title="请选择城市"
-          collection="opendb-city-china"
-          field="code as value, name as text"
-          orderby="value asc"
-          :step-searh="true"
-          self-field="code"
-          parent-field="parent_code"
-          @change="onCityChange"
-          :clear-icon="false"
-          v-model="form.countyCode"
-        />
-        <!-- #endif -->
       </uni-forms-item>
+
       <uni-forms-item name="address" class="form-item">
         <text class="label">详细地址</text>
         <input class="input" placeholder="街道、楼牌号等信息" v-model="form.address" />
       </uni-forms-item>
+
       <view class="form-item">
         <label class="label">设为默认地址</label>
         <switch
