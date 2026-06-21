@@ -117,7 +117,7 @@
 					}
 				},
 				{
-					"path": "adress/adress",
+					"path": "address/address",
 					"style": {
 						"navigationBarTitleText": "地址管理"
 					}
