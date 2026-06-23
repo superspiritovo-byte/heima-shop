@@ -52,6 +52,12 @@ const onDeleteCart = (skuId: string) => {
     },
   })
 }
+
+// 修改商品数量
+const onChangeCount = (e: InputNumberBoxEvent) => {
+  //购物车后端数据更新
+  putMemberCartBySkuIdAPI(e.index, { count: e.value })
+}
 </script>
 
 <template>
@@ -95,7 +101,6 @@ const onDeleteCart = (skuId: string) => {
                   v-model="item.count"
                   :min="1"
                   :max="item.stock"
-                  :index="item.skuId"
                   @change="onChangeCount"
                 />
               </view>
