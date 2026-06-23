@@ -6,9 +6,11 @@ import { computed, ref } from 'vue'
 import AddressPanel from './components/AddressPanel.vue'
 import ServicePanel from './components/ServicePanel.vue'
 import type {
+  SkuPopupEvent,
   SkuPopupInstance,
   SkuPopupLocaldata,
 } from '@/components/vk-data-goods-sku-popup/vk-data-goods-sku-popup.js'
+import { postMemberCartAPI } from '@/services/cart.ts'
 
 // 获取屏幕边界到安全区域距离
 const { safeAreaInsets } = uni.getSystemInfoSync()
@@ -106,6 +108,12 @@ const skuPopupRef = ref<SkuPopupInstance>()
 const selectArrText = computed(() => {
   return skuPopupRef.value?.selectArr?.join(' ').trim() || '请选择商品规格'
 })
+// 加入购物车事件
+const onAddCart = async (e: SkuPopupEvent) => {
+  await postMemberCartAPI({ skuId: e._id, count: e.buy_num })
+  uni.showToast({ title: '添加成功' })
+  isShowSku.value = false
+}
 </script>
 
 <template>
@@ -118,6 +126,7 @@ const selectArrText = computed(() => {
     buy-now-background-color="#27BA9B"
     ref="skuPopupRef"
     :actived-style="{ color: '#27ba9b', borderColor: '#27ba9b', backgroundColor: '#E9F8F5' }"
+    @cart="onAddCart"
   />
   <scroll-view enable-back-to-top scroll-y class="viewport">
     <!-- 基本信息 -->
