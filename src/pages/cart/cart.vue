@@ -36,6 +36,22 @@ onShow(() => {
     getMemberCartData()
   }
 })
+
+// 点击删除按钮
+const onDeleteCart = (skuId: string) => {
+  // 弹窗二次确认
+  uni.showModal({
+    content: '是否删除？',
+    success: async (res) => {
+      if (res.confirm) {
+        // 删除购物车商品
+        await deleteMemberCartAPI({ ids: [skuId] })
+        // 重新获取购物车数据
+        getMemberCartAPI()
+      }
+    },
+  })
+}
 </script>
 
 <template>
