@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { InputNumberBoxEvent } from '@/components/vk-data-input-number-box/vk-data-input-number-box'
-import { useGuessList } from '@/composables'
+import { useGuessList } from '@/composables/useGuessList'
 import {
   deleteMemberCartAPI,
   getMemberCartAPI,
@@ -22,6 +22,9 @@ const { safeAreaInsets } = uni.getSystemInfoSync()
 
 // 获取会员Store
 const memberStore = useMemberStore()
+
+// 猜你喜欢组合式函数调用
+const { guessRef, onScrolltolower } = useGuessList()
 
 // 获取购物车数据
 const cartList = ref<CartItem[]>([])
@@ -47,7 +50,7 @@ const onDeleteCart = (skuId: string) => {
         // 删除购物车商品
         await deleteMemberCartAPI({ ids: [skuId] })
         // 重新获取购物车数据
-        getMemberCartAPI()
+        getMemberCartData()
       }
     },
   })
@@ -91,12 +94,15 @@ const selectedCartList = computed(() => {
 
 // 计算选中总件数
 const selectedCartListCount = computed(() => {
-  return cartList.value.reduce((sum, item) => sum + item.count, 0)
+  return cartList.value.filter((v) => v.selected).reduce((sum, item) => sum + item.count, 0)
 })
 
 // 计算选中总金额
 const selectedCartListMoney = computed(() => {
-  return cartList.value.reduce((sum, item) => sum + item.nowPrice, 0).toFixed(2)
+  return cartList.value
+    .filter((v) => v.selected)
+    .reduce((sum, item) => sum + item.nowPrice * item.count, 0)
+    .toFixed(2)
 })
 
 // 结算按钮
@@ -105,7 +111,7 @@ const gotoPayment = () => {
     return uni.showToast({ icon: 'none', title: '选择商品' })
   }
   // 跳转到结算页
-  uni.showToast({ title: '结算完成' })
+  uni.navigateTo({ url: '/pagesOrder/create/create' })
 }
 </script>
 
@@ -173,7 +179,6 @@ const gotoPayment = () => {
       </view>
       <!-- 吸底工具栏 -->
       <view
-        v-if="showCartList"
         class="toolbar"
         :style="{ paddingBottom: safeAreaInsetBottom ? safeAreaInsets?.bottom + 'px' : 0 }"
       >
