@@ -58,6 +58,31 @@ const onChangeCount = (e: InputNumberBoxEvent) => {
   //购物车后端数据更新
   putMemberCartBySkuIdAPI(e.index, { count: e.value })
 }
+
+// 修改选中状态-单品修改
+const onChangeSelected = (item: CartItem) => {
+  //  前端数据更新-确定选中
+  item.selected = !item.selected
+  // 后端数据更新
+  putMemberCartBySkuIdAPI(item.skuId, { selected: item.selected })
+}
+
+// 计算全选状态
+const isSelectedAll = computed(() => {
+  return cartList.value.length && cartList.value.every((v) => v.selected)
+})
+
+// 修改选中状态-全选修改
+const onChangeSelectedAll = () => {
+  // 全选状态取反
+  const _isSelectedAll = !isSelectedAll.value
+  // 前端数据更新
+  cartList.value.forEach((item) => {
+    item.selected = _isSelectedAll
+  })
+  // 后端数据更新
+  putMemberCartSelectedAPI({ selected: _isSelectedAll })
+}
 </script>
 
 <template>
