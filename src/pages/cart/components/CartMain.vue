@@ -23,14 +23,14 @@ const { safeAreaInsets } = uni.getSystemInfoSync()
 // 获取会员Store
 const memberStore = useMemberStore()
 
-// 猜你喜欢组合式函数调用
-const { guessRef, onScrolltolower } = useGuessList()
-
 // 获取购物车数据
 const cartList = ref<CartItem[]>([])
+// 优化购物车空列表状态，默认展示列表
+const showCartList = ref(true)
 const getMemberCartData = async () => {
   const res = await getMemberCartAPI()
   cartList.value = res.result
+  showCartList.value = res.result.length > 0
 }
 
 // 初始化调用: 页面显示触发
@@ -44,12 +44,13 @@ onShow(() => {
 const onDeleteCart = (skuId: string) => {
   // 弹窗二次确认
   uni.showModal({
-    content: '是否删除？',
+    content: '是否删除',
+    confirmColor: '#27BA9B',
     success: async (res) => {
       if (res.confirm) {
-        // 删除购物车商品
+        // 后端删除单品
         await deleteMemberCartAPI({ ids: [skuId] })
-        // 重新获取购物车数据
+        // 重新获取列表
         getMemberCartData()
       }
     },
@@ -57,14 +58,13 @@ const onDeleteCart = (skuId: string) => {
 }
 
 // 修改商品数量
-const onChangeCount = (e: InputNumberBoxEvent) => {
-  //购物车后端数据更新
-  putMemberCartBySkuIdAPI(e.index, { count: e.value })
+const onChangeCount = (ev: InputNumberBoxEvent) => {
+  putMemberCartBySkuIdAPI(ev.index, { count: ev.value })
 }
 
 // 修改选中状态-单品修改
 const onChangeSelected = (item: CartItem) => {
-  //  前端数据更新-确定选中
+  // 前端数据更新-是否选中取反
   item.selected = !item.selected
   // 后端数据更新
   putMemberCartBySkuIdAPI(item.skuId, { selected: item.selected })
@@ -94,25 +94,30 @@ const selectedCartList = computed(() => {
 
 // 计算选中总件数
 const selectedCartListCount = computed(() => {
-  return cartList.value.filter((v) => v.selected).reduce((sum, item) => sum + item.count, 0)
+  return selectedCartList.value.reduce((sum, item) => sum + item.count, 0)
 })
 
 // 计算选中总金额
 const selectedCartListMoney = computed(() => {
-  return cartList.value
-    .filter((v) => v.selected)
-    .reduce((sum, item) => sum + item.nowPrice * item.count, 0)
+  return selectedCartList.value
+    .reduce((sum, item) => sum + item.count * item.nowPrice, 0)
     .toFixed(2)
 })
 
 // 结算按钮
 const gotoPayment = () => {
   if (selectedCartListCount.value === 0) {
-    return uni.showToast({ icon: 'none', title: '选择商品' })
+    return uni.showToast({
+      icon: 'none',
+      title: '请选择商品',
+    })
   }
   // 跳转到结算页
   uni.navigateTo({ url: '/pagesOrder/create/create' })
 }
+
+// 猜你喜欢
+const { guessRef, onScrolltolower } = useGuessList()
 </script>
 
 <template>
@@ -120,7 +125,7 @@ const gotoPayment = () => {
     <!-- 已登录: 显示购物车 -->
     <template v-if="memberStore.profile">
       <!-- 购物车列表 -->
-      <view class="cart-list" v-if="cartList.length">
+      <view class="cart-list" v-if="showCartList">
         <!-- 优惠提示 -->
         <view class="tips">
           <text class="label">满减</text>
@@ -156,6 +161,7 @@ const gotoPayment = () => {
                   v-model="item.count"
                   :min="1"
                   :max="item.stock"
+                  :index="item.skuId"
                   @change="onChangeCount"
                 />
               </view>
@@ -179,6 +185,7 @@ const gotoPayment = () => {
       </view>
       <!-- 吸底工具栏 -->
       <view
+        v-if="showCartList"
         class="toolbar"
         :style="{ paddingBottom: safeAreaInsetBottom ? safeAreaInsets?.bottom + 'px' : 0 }"
       >
