@@ -140,6 +140,7 @@ const isDev = import.meta.env.DEV
 // 模拟发货
 const onOrderSend = async () => {
   if (isDev) {
+    // 调用模拟发货
     await getMemberOrderConsignmentByIdAPI(query.id)
     uni.showToast({ icon: 'success', title: '模拟发货完成' })
     // 主动更新订单状态
