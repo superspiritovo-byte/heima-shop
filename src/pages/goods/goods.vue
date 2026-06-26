@@ -114,6 +114,11 @@ const onAddCart = async (e: SkuPopupEvent) => {
   uni.showToast({ title: '添加成功' })
   isShowSku.value = false
 }
+
+// 立即购买
+const onBuyNow = (e: SkuPopupEvent) => {
+  uni.navigateTo({ url: `/pagesOrder/create/create?skuId=${e._id}&count=${e.buy_num}` })
+}
 </script>
 
 <template>
@@ -127,6 +132,7 @@ const onAddCart = async (e: SkuPopupEvent) => {
     ref="skuPopupRef"
     :actived-style="{ color: '#27ba9b', borderColor: '#27ba9b', backgroundColor: '#E9F8F5' }"
     @cart="onAddCart"
+    @buy="onBuyNow"
   />
   <scroll-view enable-back-to-top scroll-y class="viewport">
     <!-- 基本信息 -->
