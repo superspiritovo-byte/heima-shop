@@ -174,6 +174,7 @@ const onOrderDelete = () => {
     success: async (success) => {
       if (success.confirm) {
         await deleteMemberOrderAPI({ ids: [query.id] })
+        // 关闭当前页，跳转到订单列表页
         uni.redirectTo({ url: '/pagesOrder/list/list' })
       }
     },
