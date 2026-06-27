@@ -18,6 +18,7 @@ const orderTabs = ref([
 
 // 高亮下标
 const activeIndex = ref(orderTabs.value.findIndex((v) => v.orderState === Number(query.type)))
+
 // 默认渲染容器
 orderTabs.value[activeIndex.value].isRender = true
 </script>
