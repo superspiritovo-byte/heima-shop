@@ -137,6 +137,7 @@ const onOrderPay = async () => {
 
 // 是否为开发环境
 const isDev = import.meta.env.DEV
+
 // 模拟发货
 const onOrderSend = async () => {
   if (isDev) {
@@ -147,6 +148,7 @@ const onOrderSend = async () => {
     order.value!.orderState = OrderState.DaiShouHuo
   }
 }
+
 // 确认收货
 const onOrderConfirm = () => {
   // 二次确认弹窗
@@ -162,6 +164,7 @@ const onOrderConfirm = () => {
     },
   })
 }
+
 // 删除订单
 const onOrderDelete = () => {
   // 二次确认
