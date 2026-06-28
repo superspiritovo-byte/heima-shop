@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useGuessList } from '@/composables'
+import { useGuessList } from '@/composables/useGuessList.ts'
 import { OrderState, orderStateList } from '@/services/constants'
 import {
   deleteMemberOrderAPI,

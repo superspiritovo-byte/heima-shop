@@ -25,6 +25,7 @@ const getHomeGoodsGuessLikeData = async () => {
   // guessList.value = res.result.items
   // 数组追加
   guessList.value.push(...res.result.items)
+  // 分页条件
   if (pageParams.page < res.result.pages) {
     // 页码追加
     pageParams.page++
@@ -34,7 +35,9 @@ const getHomeGoodsGuessLikeData = async () => {
 }
 // 重置数据
 const resetData = () => {
-  ;(pageParams.page = 1), (guessList.value = []), (finish.value = false)
+  pageParams.page = 1
+  guessList.value = []
+  finish.value = false
 }
 // 组件挂载完毕
 onMounted(() => {
@@ -54,7 +57,7 @@ defineExpose({ getMore: getHomeGoodsGuessLikeData, resetData })
       class="guess-item"
       v-for="item in guessList"
       :key="item.id"
-      :url="`/pages/goods/goods?id=${item}`"
+      :url="`/pages/goods/goods?id=${item.id}`"
     >
       <image class="image" mode="aspectFill" :src="item.picture"> </image>
       <view class="name">{{ item.name }}</view>
