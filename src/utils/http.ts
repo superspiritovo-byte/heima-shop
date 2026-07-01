@@ -23,7 +23,7 @@ const httpInterceptor = {
       options.url = baseURL + options.url
     }
     //请求超时
-    options.timeout = 10000
+    options.timeout = 30000
 
     // 3. 添加小程序端请求头标识
     options.header = {
@@ -55,7 +55,7 @@ uni.addInterceptor('uploadFile', httpInterceptor)
  *    3.2 其他错误 -> 根据后端错误信息轻提示
  *    3.3 网络错误 -> 提示用户换网络
  */
-interface Data<T> {
+type Data<T> = {
   code: string
   msg: string
   result: T
@@ -87,11 +87,11 @@ export const http = <T>(options: UniApp.RequestOptions) => {
           reject(res)
         }
       },
-      //响应失败
+      // 响应失败
       fail(err) {
         uni.showToast({
-          title: '网络错误，换个网络试试',
           icon: 'none',
+          title: '网络错误，换个网络试试',
         })
         reject(err)
       },
