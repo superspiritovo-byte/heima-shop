@@ -93,5 +93,5 @@ const subCategoryList = computed(() => {
 </template>
 
 <style lang="scss">
-@import './styles/category.scss';
+@use './styles/category.scss';
 </style>

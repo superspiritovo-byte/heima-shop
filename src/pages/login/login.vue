@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { postLoginWxMinAPI, postLoginWxMinSimpleAPI } from '@/services/login'
+import { postLoginAPI, postLoginWxMinAPI, postLoginWxMinSimpleAPI } from '@/services/login'
 import { useMemberStore } from '@/stores'
 import type { LoginResult } from '@/types/member'
-// import type { LoginResult } from '@/types/member'
+
 import { onLoad } from '@dcloudio/uni-app'
 import { ref } from 'vue'
 
@@ -50,10 +50,10 @@ const form = ref({
 })
 
 // 表单提交
-// const onSubmit = async () => {
-//   const res = await postLoginAPI(form.value)
-//   loginSuccess(res.result)
-// }
+const onSubmit = async () => {
+  const res = await postLoginAPI(form.value)
+  loginSuccess(res.result)
+}
 // #endif
 </script>
 
@@ -69,7 +69,7 @@ const form = ref({
       <!-- #ifdef H5 -->
       <input v-model="form.account" class="input" type="text" placeholder="请输入用户名/手机号码" />
       <input v-model="form.password" class="input" type="text" password placeholder="请输入密码" />
-      <button class="button phone">登录</button>
+      <button @tap="onSubmit" class="button phone">登录</button>
       <!-- #endif -->
 
       <!-- 小程序端授权登录 -->

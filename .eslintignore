@@ -1,0 +1,5 @@
+# uni-app 自动生成的 uni_modules 目录
+src/uni_modules/
+
+# uniCloud 云函数目录（Node.js 环境，与小程序 ESLint 规则不兼容）
+uniCloud-aliyun/

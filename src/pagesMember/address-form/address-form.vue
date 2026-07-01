@@ -42,6 +42,7 @@ onLoad(() => {
 // 动态设置标题
 uni.setNavigationBarTitle({ title: query.id ? '修改地址' : '新建地址' })
 
+// #ifdef MP-WEIXIN
 // 收集所在地区
 const onRegionChange: UniHelper.RegionPickerOnChange = (ev) => {
   // 省市区(前端展示)
@@ -49,6 +50,19 @@ const onRegionChange: UniHelper.RegionPickerOnChange = (ev) => {
   // 省市区(后端参数)
   const [provinceCode, cityCode, countyCode] = ev.detail.code!
   Object.assign(form.value, { provinceCode, cityCode, countyCode })
+}
+// #endif
+
+// #ifdef H5 || APP-PLUS
+const onCityChange: UniHelper.UniDataPickerOnChange = (ev) => {
+  // 省市区
+  const [province, city, county] = ev.detail.value
+  // 收集后端所需的 code 数据
+  Object.assign(form.value, {
+    provinceCode: province.value,
+    cityCode: city.value,
+    countyCode: county.value,
+  })
 }
 
 // 收集是否默认收货地址
@@ -103,17 +117,6 @@ const onSubmit = async () => {
   }
 }
 
-// #ifdef H5 || APP-PLUS
-const onCityChange: UniHelper.UniDataPickerOnChange = (ev) => {
-  // 省市区
-  const [province, city, county] = ev.detail.value
-  // 收集后端所需的 code 数据
-  Object.assign(form.value, {
-    provinceCode: province.value,
-    cityCode: city.value,
-    countyCode: county.value,
-  })
-}
 // #endif
 </script>
 
@@ -136,7 +139,7 @@ const onCityChange: UniHelper.UniDataPickerOnChange = (ev) => {
         />
       </uni-forms-item>
 
-      <uni-forms-item name="fullLocation" class="form-item">
+      <uni-forms-item name="countyCode" class="form-item">
         <text class="label">所在地区</text>
         <!-- #ifdef MP-WEIXIN -->
         <picker
@@ -148,6 +151,22 @@ const onCityChange: UniHelper.UniDataPickerOnChange = (ev) => {
           <view v-if="form.fullLocation">{{ form.fullLocation }}</view>
           <view v-else class="placeholder">请选择省/市/区(县)</view>
         </picker>
+        <!-- #endif -->
+        <!-- #ifdef APP-PLUS || H5 -->
+        <uni-data-picker
+          placeholder="请选择地址"
+          popup-title="请选择城市"
+          collection="opendb-city-china"
+          field="code as value, name as text"
+          orderby="value asc"
+          :step-searh="true"
+          self-field="code"
+          parent-field="parent_code"
+          :clear-icon="false"
+          @change="onCityChange"
+          v-model="form.countyCode"
+        >
+        </uni-data-picker>
         <!-- #endif -->
       </uni-forms-item>
 

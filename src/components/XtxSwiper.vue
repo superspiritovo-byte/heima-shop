@@ -34,5 +34,5 @@ defineProps<{ list: BannerItem[] }>()
 </template>
 
 <style lang="scss">
-@import './styles/XtxSwiper.scss';
+@import '@/components/styles/XtxSwiper.scss';
 </style>
